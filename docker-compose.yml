@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: mytracker-db
+    environment:
+      POSTGRES_DB: mytracker
+      POSTGRES_USER: mytracker
+      POSTGRES_PASSWORD: mytracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - mytracker-data:/var/lib/postgresql/data
+
+volumes:
+  mytracker-data:
